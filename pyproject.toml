@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68","wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "cain42-flight-recorder"
+version = "0.1.0"
+description = "CAIN-42 Agent Flight Recorder (Open Core): record, summarize, and diff agent/tool-call runs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name="FIRME AI CORPORATION"}]
+dependencies = []
+[project.scripts]
+flightrec = "flightrec.cli:main"
+[tool.setuptools]
+package-dir = {"" = "src"}
+[tool.setuptools.packages.find]
+where = ["src"]
