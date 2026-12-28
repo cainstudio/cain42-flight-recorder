@@ -27,3 +27,8 @@ flightrec diff run-a.jsonl run-b.jsonl
 
 ## License
 Apache-2.0 © 2026 FIRME AI CORPORATION.
+
+## What the audits changed
+- **Changed after the Scan 15 audit:** every event now names the one before it, so an edited, moved or removed event is found.
+- **Changed after the Scan 16 audit:** events with no hash were accepted at the start of a recording, so anyone could put invented events in front of a real chain and `verify` still said `ok`. They are now refused. A recording made before the chain existed needs `--allow-unchained`; its unhashed events are then counted, not checked.
+- **Still open:** nothing is signed. Someone who can write the file can build a whole new history, and events cut from the end leave a valid chain. Keep the `head` that `verify` prints somewhere else and pass it with `--head`.
