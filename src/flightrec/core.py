@@ -28,14 +28,16 @@ def load_events(path:str|Path):
     if not p.exists(): return []
     return [json.loads(l) for l in p.read_text(encoding='utf-8').splitlines() if l.strip()]
 
-def verify_events(events:list[dict[str,Any]], expected_head:str|None=None):
+def verify_events(events:list[dict[str,Any]], expected_head:str|None=None, allow_unchained:bool=False):
     """Finds edited, moved, removed or added events. Nothing is signed: someone who can write the file can build a new
-    history, and events cut from the end leave a valid chain. Only a head kept elsewhere shows those two."""
+    history, and events cut from the end leave a valid chain. Only a head kept elsewhere shows those two.
+    Events without a hash are refused, because anyone can put invented events in front of a chain. Recordings started
+    before the chain existed need allow_unchained=True; then those events are counted but not checked."""
     issues=[]; last=None; chained=False; unchained=0
     for n,e in enumerate(events,1):
         if 'event_hash' not in e:
             unchained+=1                                        # written before the chain existed
-            if chained: issues.append({'event':n,'message':'event without a hash inside the chain'})
+            if chained or not allow_unchained: issues.append({'event':n,'message':'event without a hash'})
             continue
         chained=True
         if e['event_hash']!=_hash(e): issues.append({'event':n,'message':'event hash mismatch'})

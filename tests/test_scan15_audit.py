@@ -13,5 +13,7 @@ def test_changes_are_found(tmp_path):
 
 def test_old_recordings_and_cli(tmp_path,capsys):
     log=tmp_path/"r.jsonl"; log.write_text('{"tool":"old"}\n'); append_event(log,{"tool":"new"})
-    assert main(["verify",str(log)])==0 and json.loads(capsys.readouterr().out)["unchained"]==1
-    log.write_text(log.read_text().replace("new","bad")); assert main(["verify",str(log)])==2
+    assert main(["verify",str(log)])==2                                      # an event without a hash is refused
+    capsys.readouterr()
+    assert main(["verify",str(log),"--allow-unchained"])==0 and json.loads(capsys.readouterr().out)["unchained"]==1
+    log.write_text(log.read_text().replace("new","bad")); assert main(["verify",str(log),"--allow-unchained"])==2
