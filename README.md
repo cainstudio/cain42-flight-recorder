@@ -20,7 +20,7 @@ flightrec diff run-a.jsonl run-b.jsonl
 - **Added after the Scan 15 audit:** each new event carries the hash of the one before; `flightrec verify LOG --head HASH` finds edited, moved, removed or added events. **Limit:** nothing is signed. Keep the head somewhere else; without it, events cut from the end or a wholly new history are not noticed.
 
 - **Role:** a simple log of agent and tool calls for finding mistakes. It works on its own.
-- **Tests:** 4. Run `pip install -e . pytest && pytest`.
+- **Tests:** 6. Run `pip install -e . pytest && pytest`.
 - **Not evidence:** lines are not hashed, linked or signed. Anyone who can write the file can change, remove or add lines, and nothing shows it. It records what it is told and does not stop any action.
 
 **Independent checks: none.** All tests are our own. What FIRME AI claims about CAIN-42, with evidence and failures, is kept in one place: [status](https://github.com/cainstudio/cain-42-public-evidence/blob/main/README.md). This repository holds no result of the CAIN-42 research.
